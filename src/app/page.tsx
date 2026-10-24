@@ -8,10 +8,12 @@ import {
   Fingerprint,
   GraduationCap,
   Mail,
+  NotebookPen,
 } from "lucide-react";
 
 import { JapanGallery } from "@/components/japan-gallery";
 import { SiteHeader } from "@/components/site-header";
+import { blogPosts } from "@/data/blog";
 import {
   experience,
   getPublications,
@@ -73,6 +75,7 @@ export default function Home() {
   const contactLinks = activeLinks.filter((item) => ["mail", "file"].includes(item.icon));
   const socialLinks = activeLinks.filter((item) => !["mail", "file"].includes(item.icon));
   const email = contactLinks.find((item) => item.icon === "mail");
+  const latestPost = blogPosts[0];
 
   return (
     <div className="site-page">
@@ -116,6 +119,12 @@ export default function Home() {
                 </a>
               ))}
             </div>
+            {profile.cvNote || profile.cvNoteZh ? (
+              <p className="cv-note">
+                {profile.cvNote ? <span>{profile.cvNote}</span> : null}
+                {profile.cvNoteZh ? <span lang="zh">{profile.cvNoteZh}</span> : null}
+              </p>
+            ) : null}
             <div className="link-stack">
               {socialLinks.map((item) => (
                 <a key={item.label} href={item.href} className="icon-link" target="_blank" rel="noreferrer">
@@ -138,6 +147,17 @@ export default function Home() {
                   </a>
                 ) : null}
               </div>
+              {latestPost ? (
+                <a href={`/blog/${latestPost.slug}/`} className="blog-feature">
+                  <span className="blog-feature-icon"><NotebookPen size={20} strokeWidth={1.6} aria-hidden="true" /></span>
+                  <span className="blog-feature-body">
+                    <span className="blog-feature-kicker">Blog · A simple note on VLA interpretability</span>
+                    <span className="blog-feature-title">{latestPost.title.en}</span>
+                    <span className="blog-feature-meta">{latestPost.date} · {latestPost.readingTime.en} · English / 中文</span>
+                  </span>
+                  <span className="blog-feature-cta">Read <ArrowUpRight size={14} aria-hidden="true" /></span>
+                </a>
+              ) : null}
               <SectionHeading kicker="About" title="Research Profile" />
               <p className="intro-copy">{intro}</p>
               <ul className="interest-list" aria-label="Research interests">
@@ -174,7 +194,7 @@ export default function Home() {
                             className={item.imageFit === "contain" ? "object-contain p-2" : "object-cover object-center"}
                           />
                         ) : (
-                          <div className="publication-fallback"><span>{item.imageLabel}</span></div>
+                          <div className="publication-fallback"><span className="publication-wordmark">{item.imageLabel}</span></div>
                         )}
                       </div>
                       <div className="publication-body">

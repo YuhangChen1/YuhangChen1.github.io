@@ -123,7 +123,7 @@ export const navigation = [
   { label: "Publications", href: "#publications" },
   { label: "Experience", href: "#experience" },
   { label: "Japan", href: "#japan" },
-  { label: "Blog", href: "/blog/" },
+  { label: "Blog", href: "/blog/", highlight: true },
 ];
 
 export const profile = {
@@ -132,6 +132,8 @@ export const profile = {
   role: profileFields.role ?? "",
   line: profileFields.line ?? "",
   note: profileFields.note ?? "",
+  cvNote: profileFields.cvNote ?? "",
+  cvNoteZh: profileFields.cvNoteZh ?? "",
 };
 
 export const profileLinks: LinkItem[] = parsePipeList(getSection(homeMarkdown, "Links")).map(([label, href, icon, state]) => ({

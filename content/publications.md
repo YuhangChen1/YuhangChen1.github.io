@@ -30,13 +30,13 @@ links: Website|https://urrealhero.github.io/judgeanythingweb/, arXiv|https://arx
 meta: In submission
 authors: Yuhang Chen*, Guangyue Liu*, Shilong Liu†
 note: A benchmark for real-time full-duplex multimodal interaction, with 525 audio-visual samples across six tasks covering proactive intervention, continuous engagement, and interaction coordination.
-image: /publications/dive.jpg
-imageFit: contain
-links: PDF|/papers/dive.pdf
+imageLabel: DIVE
+links: arXiv|https://arxiv.org/abs/2610.28405
 
 ## MOSAIC: Multi-Policy Sampling and Collaborative Test-Time Adaptation for Vision-Language-Action Models
 
 meta: In submission
 authors: Yuhang Chen*, Guangyue Liu, Yinchen Tian, Jialin Liu
 note: Collaborative test-time adaptation for VLA policies, improving 103 of 104 cross-policy evaluations across four robotic manipulation benchmarks.
-imageLabel: MOSAIC
+image: /publications/mosaic.png
+imageFit: contain

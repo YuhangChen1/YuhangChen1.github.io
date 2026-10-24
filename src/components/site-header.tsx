@@ -14,7 +14,7 @@ export function SiteHeader({ onHome = false }: { onHome?: boolean }) {
         </a>
         <nav className="topbar-nav" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a key={item.href} href={resolve(item.href)} className="topbar-link">{item.label}</a>
+            <a key={item.href} href={resolve(item.href)} className={`topbar-link${"highlight" in item ? " topbar-link--highlight" : ""}`}>{item.label}</a>
           ))}
         </nav>
         <ThemeToggle />

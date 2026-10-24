@@ -18,24 +18,28 @@ npm run dev -- --hostname 0.0.0.0
 
 | 文件 | 修改内容 |
 | --- | --- |
-| `content/home.md` | 简介、联系方式、PhD 申请意向和研究兴趣 |
+| `content/home.md` | 简介、联系方式、简历提示（`cvNote` / `cvNoteZh`）、PhD 申请意向和研究兴趣 |
 | `content/news.md` | 新闻，最新消息放最前面 |
 | `content/publications.md` | 论文与在投稿件、作者、状态、配图和链接 |
 | `content/experience.md` | 研究经历、教育经历和荣誉 |
-| `public/cv/Resume_yuhang_chen.pdf` | 当前英文简历，以后替换同名文件即可 |
+| `public/cv/Resume_Yuhang_Chen.pdf` | 当前英文简历（LaTeX 源文件为同目录的 `main.tex`），以后替换同名文件即可 |
 | `public/cursors/` | 猫猫指针及悬停在链接上时的表情 |
 
-中文简历入口已删除，历史 PDF 文件仍保留在仓库里。
+中文简历已停止更新，首页 CV 按钮下方会提示访客以英文简历为准；
+历史 PDF `public/cv/cv-zh.pdf` 仍保留在仓库里。
 `public/` 下的资源使用网站根路径，例如
-`public/cv/Resume_yuhang_chen.pdf` 的链接是 `/cv/Resume_yuhang_chen.pdf`。
+`public/cv/Resume_Yuhang_Chen.pdf` 的链接是 `/cv/Resume_Yuhang_Chen.pdf`。
+GitHub Pages 区分大小写，文件名要和链接完全一致。
 
-`paper/` 中现有的 MOSAIC PDF 无法被解析，因此目前仅展示稿件信息。
-准备好有效的 PDF 后，将它放到 `public/papers/mosaic.pdf`，并在对应的
-Markdown 条目里加上 `links: PDF|/papers/mosaic.pdf` 即可。
+MOSAIC 正在内部审查，不要在仓库或主页中放它的 PDF 或论文链接。
+论文条目如果没有配图，可以用 `imageLabel: XXX` 代替 `image:`，
+封面会显示为艺术字（目前 DIVE 使用这种方式）。
 
 ## 博客
 
-博客位于 `/blog/`，每篇文章都同时包含英文和中文。读者可以用页面上的
+博客位于 `/blog/`。首页 PhD 提示下方的卡片指向 `blogPosts` 中最新的一篇，
+卡片上方的说明文字写在 `src/app/page.tsx` 里，换主题时记得一起改。
+每篇文章都同时包含英文和中文。读者可以用页面上的
 EN / 中文 按钮切换语言，也可以直接访问 `?lang=zh`。选择会保存在浏览器里。
 
 新增一篇文章：

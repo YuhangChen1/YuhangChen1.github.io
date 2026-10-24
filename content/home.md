@@ -3,12 +3,14 @@
 affiliation: Huazhong University of Science and Technology
 role: Undergraduate Researcher
 line: World models, multimodal intelligence, and embodied AI.
+cvNote: My Chinese CV is no longer updated; please refer to my English CV.
+cvNoteZh: 中文简历已停止更新，请以英文简历为准。
 note: 「己の珠に非ざることを惧れるが故に、敢えて刻苦して磨こうともせず、又、己の珠なるべきを半ば信ずるが故に、碌々として瓦に伍することも出来なかった。」 中島 敦『山月記』
 
 ## Links
 
 - Email | mailto:thisiscyh@gmail.com | mail | active
-- CV | /cv/Resume_yuhang_chen.pdf | file | active
+- CV | /cv/Resume_Yuhang_Chen.pdf | file | active
 - GitHub | https://github.com/YuhangChen1 | github | active
 - LinkedIn | https://www.linkedin.com/in/yuhang-chen-54603b358/?isSelfProfile=true | linkedin | active
 - X | https://x.com/chen940382 | x | active

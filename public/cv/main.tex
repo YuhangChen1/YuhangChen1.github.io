@@ -1,0 +1,338 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{XCharter}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+
+
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
+%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
+% \end{tabular*}
+
+\begin{center}
+    \textbf{\Huge \scshape Yuhang Chen} \\ \vspace{1pt}
+    \small Tel: +86 13428122178 $|$ \href{mailto:thisiscyh@gmail.com}{thisiscyh@gmail.com} $|$ 
+    \href{https://yuhangchen1.github.io/}{yuhangchen1.github.io} 
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Huazhong University of Science and Technology, China}{\textbf{GPA:} 4.42/5 (89.6/100) \textbf{Rank:} 18/313 (top5.7\%)}
+      {B.E. in Computer Science and Technology}{\textbf{Sept.} 2023 -- \textbf{Jun.} 2027 (Expected)}
+  \resumeSubHeadingListEnd
+  
+
+%-----------EXPERIENCE
+\section{Publications}
+  \resumeSubHeadingListStart
+  \resumeItem{
+[1] {\textbf{Quantifying the Gap between Understanding and Generation within Unified Multimodal Models \href{https://arxiv.org/pdf/2602.02140}{\color{purple}{[PDF]}}}} \\
+\hspace*{2em} Chenlong Wang* \textbf{Yuhang Chen*} Zhihan Hu* Dongping Chen, Wenhu Chen, Sarah Wiegreffe, Tianyi Zhou† \\
+\hspace*{2em}Accepted at \textbf{CVPR 2026 Findings}. \textit{IEEE Conference on Computer Vision and Pattern Recognition}
+  }
+  \resumeItem{
+[2] 
+\textbf{Judge Anything: MLLM as a Judge Across Any Modality \href{https://arxiv.org/pdf/2503.17489}{\color{purple}{[PDF]}}} \\
+\hspace*{2em} Shu Pu, Yaochen Wang, Dongping Chen, \textbf{Yuhang Chen}, Guohao Wang1, Qi Qin, Zhongyi Zhang, \\
+\hspace*{2em} Zhiyuan Zhang, Zetong Zhou, Shuang Gong, Yi Gui, Yao Wan, Philip S. Yu,\\
+\hspace*{2em}Accepted at \textbf{KDD 2025 Datasets and Benchmarks Track,}. \textit{Knowledge Discovery and Data Mining}
+  }
+    \resumeItem{
+[3] {\textbf{PAPER2WEB: LET’S MAKE YOUR PAPER ALIVE! \href{https://arxiv.org/pdf/2510.15842}{\color{purple}{[PDF]}} }} \\
+    \hspace*{2em} \textbf{Yuhang Chen*}, Tianpeng Lv*, Siyi Zhang, Yixiang Yin, Yao Wan†, Philip S. Yu, Dongping Chen†,\\
+    \hspace*{2em} Accepted at \textbf{ACL 2026,}. \textit{Annual Meeting of the Association for Computational Linguistics}
+  }
+  \resumeSubHeadingListEnd
+
+
+
+
+\section{In Submission}
+\resumeSubHeadingListStart
+  \resumeItem{
+    [1] \textbf{DIVE: Benchmarking Full-Duplex Interaction with Visual Engagement in Continuous Streams}
+    \href{https://arxiv.org/abs/2610.28405}{\textcolor{purple}{[PDF]}} \\
+    \hspace*{2em} \textbf{Yuhang Chen*}, Guangyue Liu*, Shilong Liu$\dagger$ \\
+    \hspace*{2em} \textit{A benchmark for real-time full-duplex multimodal interaction, featuring 525 audio-visual samples across six tasks spanning proactive intervention, continuous engagement, and interaction coordination.}
+  }
+
+  
+% \resumeItem{
+%   [2] \textbf{MOSAIC: Multi-Policy Sampling and Collaborative Test-Time Adaptation for Vision-Language-Action Models}\href{https://github.com/YuhangChen1/YuhangChen1.github.io/blob/master/paper/MOSAIC_Multi_Policy_Sampling_and_Collaborative_Test_Time_Adaptation_for_Vision_Language_Action_Models.pdf}{\textcolor{purple}{[PDF]}} \\
+%   \hspace*{2em} \textbf{Yuhang Chen*}, Guangyue Liu, Yinchen Tian, Jialin Liu \\
+%   \hspace*{2em} \textit{A collaborative test-time adaptation framework for VLA policies, improving 103/104 cross-policy evaluations (+3.03 pp on average) and achieving +2.91 pp within-policy gains across four robotic manipulation benchmarks.}
+% }
+
+\resumeSubHeadingListEnd
+
+
+
+\section{Research Interest}
+  \resumeItemListStart
+    \resumeItem{\textbf{World Model}: Interactive World Models, Spatial Reasoning, 3D-Aware World Model }
+    \vspace{-0.3em}
+    \resumeItem{\textbf{Multi Modality}: Unified Multimodal Models and their Applications in Embodied AI}
+    \vspace{-0.3em}
+
+  \resumeItemListEnd
+  
+\section{Research Experience}
+  \resumeSubHeadingListStart
+% \resumeSubheading
+%   {Research Assistant at Johns Hopkins University}{}
+%   {Working with \href{https://beckschen.github.io/}{\color{purple}{Ph.D. Jieneng Chen}}, and \href{https://lucky-wang-chenlong.github.io/}{\color{purple}{Incoming Ph.D Chenlong Wang}}.}{\textit{\textbf{Jan.} 2026 - \textbf{Apr.} 2026}}
+%   \resumeItemListStart
+%     \vspace{0.1em}
+%     \resumeItem{Explore \textbf{World Models for Spatial Reasoning}. We conduct preliminary studies on world-model-based reasoning frameworks and investigate how structured scene representations can support more reliable spatial understanding.}
+%     \resumeItem{Assist in academic research workflows, including literature review, benchmark construction, data inspection, experiment organization, and research writing support.}
+%   \resumeItemListEnd
+
+    \vspace{0.2em}
+\resumeSubheading
+{Research Intern in \color{purple}{Columbia University in the City of New York}}{}
+      {Working with \href{https://lsl.zone/}{\color{purple}{Prof. Shilong Liu}}.}{\textit{\textbf{June.} 2026 -- \textbf{Present}}}
+\resumeItemListStart
+\vspace{0.1em}
+\resumeItem{Research on \textbf{interactive world models for embodied AI}, exploring how learned environment dynamics can support perception, reasoning, planning, and interaction in open-ended environments.}
+\resumeItemListEnd
+
+
+\resumeSubheading
+  {Research Intern at \href{https://www.inspatio.com/}{\color{purple}{InSpatio}}}{}
+  {Research on World Models and Embodied Intelligence}
+  {\textit{\textbf{June.} 2026 -- \textbf{Present}}}
+\resumeItemListStart
+  \vspace{0.1em}
+  \resumeItem{
+    Contributed to \textbf{InSpatio-World 1.5}
+    \href{https://inspatio.github.io/inspatio-world-1.5/}{\color{purple}{[Project]}},
+    focusing on \textbf{training-data preprocessing} and
+    \textbf{training of a spatiotemporal generative architecture}
+    for camera-controllable novel-view generation.
+  }
+  \resumeItem{
+    Research on \textbf{World Action Models (WAMs)}
+    for embodied intelligence, exploring the integration
+    of world dynamics modeling and action generation.
+  }
+\resumeItemListEnd
+
+
+    \resumeSubheading
+      {Research Intern in \color{purple}{University of Maryland}}{}
+      {Working with \href{https://tianyizhou.github.io/}{\color{purple}{Prof. Tianyi Zhou}}.}{\textit{\textbf{Sept.} 2025 - \textbf{Jan.} 2026}}
+      \resumeItemListStart
+        \vspace{0.1em}
+        \resumeItem{Research on \textbf{Token Efficient and Interpretable Reasoning}. We explore the inherent thinking pattern of reasoning models and the effectiveness of thinking tokens.}
+        \vspace{0.1em}
+        \resumeItem{Explore the \textbf{User-centric AI} and LLM capabilities of providing more options and inspiration to users.}
+        \vspace{0.1em}
+        \resumeItem{Research on \textbf{the gap between understanding and generation within unified multimodal models}. We propose an evaluation framework and a quantifying metric to investigate such a gap, and conduct in-depth empirical study to analyze the underlying mechanism.}
+      \resumeItemListEnd
+    \vspace{0.2em}
+    \resumeSubheading
+      {Research Intern at \href{https://oneslab.github.io/}{\color{purple}{ONE Lab}} in Huazhong University of Science and Technology}{}
+      {Working with \href{https://wanyao.me/}{\color{purple}{Prof. Yao Wan}}.}{\textit{\textbf{Oct.} 2024 - \textbf{Feb.} 2026}}
+      \resumeItemListStart
+        \vspace{0.1em}
+        \resumeItem{Research on \textbf{Academic front-end code Generation}. We propose the first benchmark \texttt{Paper2Web} and an autonomous system \texttt{PWAgent} that utilizes MCP-driven tools to transform static PDFs into interactive, layout-aware project sites.}
+        \vspace{0.1em}
+        \resumeItem{Research on \textbf{Multimodal Consistency Evaluation}. We introduce a symmetric framework \texttt{Judge Anything} to evaluate MLLM-as-a-Judge across 15 any-to-any modality categories.}
+        \vspace{0.1em}
+        \resumeItem{Research on \textbf{Multimodal Agents}. We explore the integration of MLLMs with autonomous agentic workflows, leveraging multi-step reasoning and tool-use capabilities to enhance model performance in complex, open-ended cross-modal tasks.}
+      \resumeItemListEnd
+
+
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+    % \resumeItem{\textbf{Instance World Model}: A world-model-based framework, realizing the fine-grained instance manipulation within some causal spatial reasoning scenarios.}
+
+    \resumeItem{\textbf{Nano World Model}}: A world-model-based framework, realizing the fine-grained instance manipulation within some causal spatial reasoning scenarios.
+    
+    \resumeItem{\textbf{Paper2Web}: Develop \texttt{PWAgent}, an autonomous system utilizing MCP-driven tools and iterative refinement to transform static PDFs into interactive, layout-aware academic homepages. \href{https://github.com/YuhangChen1/Paper2All}{\color{purple}{[Code Repository]}}
+    }
+    
+    \resumeItem{\textbf{Judge Anything}: Propose \texttt{TaskAnything} and \texttt{JudgeAnything} benchmarks to evaluate MLLM-as-a-Judge across 15 any-to-any modality categories; develop \texttt{OmniArena}, an automated platform to mitigate evaluation biases and hallucinations in MMG tasks. (\textbf{\textit{Dataset and Evaluation Platform of 2025 KDD Paper}})}
+    
+
+    \resumeItem{\textbf{GapEval}: Propose a bidirectional benchmark to quantify the cognitive coherence between understanding and generation in Unified Multimodal Models (UMMs), revealing the disjointed nature of cross-modal knowledge through empirical studies on knowledge manipulation. (\textbf{\textit{Dataset of 2026 CVPR Paper}})}
+    \vspace{0.1em}
+    
+
+  \resumeSubHeadingListEnd
+
+\section{Honors \& Awards}
+  \resumeSubHeadingListStart
+    \resumeItem{\textbf{Academic Scholarships}: Awarded \textbf{Outstanding Academic Performance Scholarship} (3 times) and \textbf{Technology Innovation Scholarship} (2 times) \hfill 2023 -- 2025}
+    
+    \resumeItem{\textbf{Computer System Development Capability Competition}: Won the \textbf{Third Prize} in the national final, focusing on hardware-software co-design and system-level optimization. \hfill 2025.07}
+    
+    \resumeItem{\textbf{RuiKang Robot Developer Competition}: Awarded the \textbf{Second Prize} in the national developer challenge for innovative robotic control and perception algorithms. \hfill 2025.09}
+
+    \resumeItem{\textbf{Global Campus Artificial Intelligence Algorithm Elite Competition}: Won \textbf{First Prize} at the National Finals in the Algorithm Application Track of the 7th Global Campus Artificial Intelligence Algorithm Elite Competition \hfill 2025.12}
+    
+  \resumeSubHeadingListEnd
+%-----------Skill-----------
+% \section{Technical Skills \& Courses}
+%   \resumeSubHeadingListStart
+%     \resumeItem{\textbf{Skills:} Python, C/C++, Java, pandas, NumPy, torch, nltk etc.}
+%     \resumeItem{\textbf{Courses:} Software Engineering (95), Discrete Mathematics (97), Machine Learning (93), Introduction of Artificial Intelligence (97), Principles of Functional Programming (96).}
+%   \resumeSubHeadingListEnd
+
+% \clearpage
+
+% \begin{center}
+%     \textbf{\Huge \scshape Personal Statement} 
+% \end{center}
+
+% \begin{justify}
+% \setlength{\parindent}{0pt}
+
+% \vspace{1em}
+
+
+% My name is \textbf{Chenlong Wang}, a third-year undergraduate student from \href{https://english.hust.edu.cn/}{\textbf{Huazhong University of Science and Technology}} (HUST). MY academic journey has been enriched by a collaboration with \href{http://wanyao.me/}{Yao Wan} at HUST. Currently, I am also conducting research under the guidance of \href{https://tianyizhou.github.io/}{Tianyi Zhou} at University of Maryland. I am deeply fortunate and grateful for the opportunity to work with these esteemed professors.
+
+% \vspace{1em} 
+% During my undergraduate studies, my research focused on the intersection of \textbf{\textit{Machine Learning}} and \textbf{\textit{Software Engineering}}, particularly on building a \textbf{\textit{trustworthy, interpretable and human-centric AI-driven software system}}. Under the guidance of Prof. Yao Wan, I completed several projects on this field: \textbf{(1)} assessing the understanding of Large Language Models (LLMs) in various GUI tasks (accepted by \textbf{ICLR 2025}), \textbf{(2)} providing an interpretable insight to understand API knowledge embedded in LLMs, \textbf{(3)} developing a data engine to benchmark and synchronize LLMs with the latest code knowledge (submitted to \textbf{ICML 2025}, \textbf{First Author}). Currently, I am working to explore the \textbf{efficient reasoning} and alleviate \textbf{over-thinking} of reasoning language models (RLMs) on code reasoning tasks.
+
+% \vspace{1em}
+% This research experience has profoundly shaped my perspective on the future of AI. While LLMs demonstrate remarkable performance, their applications remain limited to specific scenarios, highlighting the persistent gap toward AGI. Our previous work, \textbf{GUI-World}, emphasized the challenges LLMs face when interacting with complex environments. Additionally, APIs can be an effective interface for LLM to interact with programs and various tools. We therefore developed \textbf{CodeSync}, a framework that evaluates LLMs' ability to synchronize with real-world API knowledge. These researches highlight the limitations of LLMs in complex scenarios, which is crucial to bridge the gap toward AGI. On the other hand, the inherent ambiguity of LLM mechanisms still hinders precise human control. Although reasoning techniques offer a structured approach to understanding LLMs' thought processes, concerns about reasoning efficiency and unexplored phenomena like the "aha moment" persist. Moving forward, refining reasoning efficiency and unraveling these cognitive mechanisms are critical steps toward advancing LLMs' capabilities. In conclusion, I believe these directions will be among the most exciting fields in the next years, and I am eager to contribute to the community by driving advancements in these areas.
+
+% \vspace{1em}
+% My dream is to pursue a career as a professor, driven by my passion for research and the \textbf{intellectually stimulating environment} of engaging in discussions and collaborations with like-minded individuals. This path allows me to dedicate myself to my true interests while embracing the freedom that I deeply value. Research embodies continuous progress and lifelong learning, offering the opportunity to explore new knowledge and unravel unknown mysteries, enriching both my personal and professional growth. Moreover, it provides a platform to contribute to society by shaping future minds and advancing knowledge for the greater good. As researchers, we have the privilege of being at the forefront, witnessing and shaping the unfolding future.
+
+% \vspace{1em}
+% At present, \textbf{\textit{I am seeking a Ph.D. position for Fall 2026}}. I am confident that pursuing a Ph.D. at NUS would provide me the ideal environment to further my research and make meaningful contributions to the community. Everything straight is deceitful and all truths in the world are curved. My Ph.D. journey might be full of challenges and setbacks. However, all beautiful things approach their goal circuitously. I am fully prepared to embrace challenges, to fuel my eager,and to make lasting contributions to the development of our world.
+
+% \vspace{1em}
+% Thank you for considering my application. I look forward to the opportunity to learn and grow at National University of Singapore.
+
+% \vspace{2em}
+% Sincerely,
+
+% Chenlong Wang
+% \end{justify}
+% %-------------------------------------------
+
+
+
+\end{document}

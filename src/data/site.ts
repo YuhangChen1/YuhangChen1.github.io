@@ -136,6 +136,38 @@ export const profile = {
   cvNoteZh: profileFields.cvNoteZh ?? "",
 };
 
+// The note is「quote」followed by its source. The homepage sets the quote vertically,
+// one column per clause; clauses with fewer than four characters (like「又、」) join the next one.
+function parseMotto(note: string) {
+  const close = note.lastIndexOf("」");
+  const text = close === -1 ? note.trim() : note.slice(0, close + 1).trim();
+  const source = close === -1 ? "" : note.slice(close + 1).trim();
+  const columns: string[] = [];
+  let pending = "";
+
+  const isShort = (value: string) => value.replace(/[「」『』、。]/g, "").length < 4;
+
+  for (const clause of text.split(/(?<=[、。])/)) {
+    pending += clause;
+    if (!isShort(pending)) {
+      columns.push(pending);
+      pending = "";
+    }
+  }
+  // A trailing fragment such as the closing bracket stays with the last column.
+  if (pending && columns.length && isShort(pending)) columns[columns.length - 1] += pending;
+  else if (pending) columns.push(pending);
+
+  return { text, source, columns };
+}
+
+export const motto = {
+  ...parseMotto(profileFields.note ?? ""),
+  emphasis: Array.from(profileFields.noteEmphasis ?? ""),
+  translation: profileFields.noteTranslation ?? "",
+  sourceEn: profileFields.noteSourceEn ?? "",
+};
+
 export const profileLinks: LinkItem[] = parsePipeList(getSection(homeMarkdown, "Links")).map(([label, href, icon, state]) => ({
   label,
   href,

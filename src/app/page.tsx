@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { preload } from "react-dom";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { JapanGallery } from "@/components/japan-gallery";
+import { HeroArt, InkBackdrop, MottoLine, MottoScroll } from "@/components/sangetsuki";
 import { SiteHeader } from "@/components/site-header";
 import { blogPosts } from "@/data/blog";
 import {
@@ -76,66 +78,76 @@ export default function Home() {
   const socialLinks = activeLinks.filter((item) => !["mail", "file"].includes(item.icon));
   const email = contactLinks.find((item) => item.icon === "mail");
   const latestPost = blogPosts[0];
+  preload("/fonts/sangetsu-mincho-800.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   return (
     <div className="site-page">
       <a href="#main-content" className="skip-link">Skip to content</a>
       <SiteHeader onHome />
 
-      <main id="main-content" className="site-shell">
-        <div className="academic-layout">
-          <aside className="sidebar-column" aria-label="Profile and contact">
-            <div className="portrait-card">
+      <InkBackdrop />
+
+      <main id="main-content" className="home-main">
+        <section id="top" className="hero" aria-label="Profile">
+          <HeroArt />
+          <div className="hero-inner">
+            <div className="hero-profile">
               <div className="portrait-shell">
                 <Image
                   src="/avatar-main.jpg"
                   alt={`Portrait of ${profile.name}`}
                   fill
                   priority
-                  sizes="(max-width: 899px) 112px, 208px"
+                  sizes="(max-width: 899px) 112px, 196px"
                   className="object-cover object-center"
                 />
               </div>
+              <div className="profile-block">
+                <h1 className="profile-name">{profile.name}</h1>
+                <p className="profile-role">{profile.role}</p>
+                <p className="profile-affiliation">{profile.affiliation}</p>
+                <p className="profile-line">{profile.line}</p>
+              </div>
+              <div className="hero-links">
+                <div className="contact-links">
+                  {contactLinks.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className={`contact-link ${item.icon === "file" ? "contact-link--cv" : ""}`}
+                      target={item.icon === "file" ? "_blank" : undefined}
+                      rel={item.icon === "file" ? "noreferrer" : undefined}
+                      title={item.icon === "file" ? "Open curriculum vitae (PDF)" : undefined}
+                    >
+                      <LinkIcon name={item.icon} />
+                      <span>{item.label}</span>
+                      {item.icon === "file" ? <ArrowUpRight size={14} aria-hidden="true" /> : null}
+                    </a>
+                  ))}
+                </div>
+                {profile.cvNote || profile.cvNoteZh ? (
+                  <p className="cv-note">
+                    {profile.cvNote ? <span>{profile.cvNote}</span> : null}
+                    {profile.cvNoteZh ? <span lang="zh">{profile.cvNoteZh}</span> : null}
+                  </p>
+                ) : null}
+                <ul className="social-links" aria-label="Profiles">
+                  {socialLinks.map((item) => (
+                    <li key={item.label}>
+                      <a href={item.href} className="icon-link" target="_blank" rel="noreferrer">
+                        <span className="icon-shell"><LinkIcon name={item.icon} /></span>
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <div className="profile-block">
-              <h1 className="profile-name">{profile.name}</h1>
-              <p className="profile-role">{profile.role}</p>
-              <p className="profile-affiliation">{profile.affiliation}</p>
-              <p className="profile-line">{profile.line}</p>
-            </div>
-            <div className="contact-links">
-              {contactLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className={`contact-link ${item.icon === "file" ? "contact-link--cv" : ""}`}
-                  target={item.icon === "file" ? "_blank" : undefined}
-                  rel={item.icon === "file" ? "noreferrer" : undefined}
-                  title={item.icon === "file" ? "Open curriculum vitae (PDF)" : undefined}
-                >
-                  <LinkIcon name={item.icon} />
-                  <span>{item.label}</span>
-                  {item.icon === "file" ? <ArrowUpRight size={14} aria-hidden="true" /> : null}
-                </a>
-              ))}
-            </div>
-            {profile.cvNote || profile.cvNoteZh ? (
-              <p className="cv-note">
-                {profile.cvNote ? <span>{profile.cvNote}</span> : null}
-                {profile.cvNoteZh ? <span lang="zh">{profile.cvNoteZh}</span> : null}
-              </p>
-            ) : null}
-            <div className="link-stack">
-              {socialLinks.map((item) => (
-                <a key={item.label} href={item.href} className="icon-link" target="_blank" rel="noreferrer">
-                  <span className="icon-shell"><LinkIcon name={item.icon} /></span>
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="social-arrow" size={13} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </aside>
+            <MottoScroll />
+          </div>
+        </section>
 
+        <div className="site-shell home-shell">
           <div className="content-column">
             <section id="about" className="content-section">
               <div className="phd-notice" aria-labelledby="phd-heading">
@@ -232,11 +244,11 @@ export default function Home() {
             </section>
             <JapanGallery />
           </div>
+          <footer className="site-footer site-footer--motto">
+            <MottoLine />
+            <a href="#top" className="back-to-top" title="Back to top" aria-label="Back to top"><ArrowUp size={18} aria-hidden="true" /></a>
+          </footer>
         </div>
-        <footer className="site-footer">
-          <p className="profile-note" lang="ja">{profile.note}</p>
-          <a href="#about" className="back-to-top" title="Back to top" aria-label="Back to top"><ArrowUp size={18} aria-hidden="true" /></a>
-        </footer>
       </main>
     </div>
   );

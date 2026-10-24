@@ -24,6 +24,7 @@ npm run dev -- --hostname 0.0.0.0
 | `content/experience.md` | 研究经历、教育经历和荣誉 |
 | `public/cv/Resume_Yuhang_Chen.pdf` | 当前英文简历（LaTeX 源文件为同目录的 `main.tex`），以后替换同名文件即可 |
 | `public/cursors/` | 猫猫指针及悬停在链接上时的表情 |
+| `public/fonts/` | 首页《山月记》引文用的日文字体子集，只包含这句话里的字 |
 
 中文简历已停止更新，首页 CV 按钮下方会提示访客以英文简历为准；
 历史 PDF `public/cv/cv-zh.pdf` 仍保留在仓库里。
@@ -34,6 +35,23 @@ GitHub Pages 区分大小写，文件名要和链接完全一致。
 MOSAIC 正在内部审查，不要在仓库或主页中放它的 PDF 或论文链接。
 论文条目如果没有配图，可以用 `imageLabel: XXX` 代替 `image:`，
 封面会显示为艺术字（目前 DIVE 使用这种方式）。
+
+## 首页的《山月记》主题
+
+首页顶部把 `content/home.md` 里的 `note`（引文 + 出处）竖排在名字旁边，并在页脚再横排一次；
+`noteEmphasis` 中的字（珠、瓦）会用朱色突出，`noteTranslation` / `noteSourceEn` 是英文译文和出处。
+竖排按「、」自动分列，背景的书法纹理、月亮、远山和大字「珠」「瓦」都在 `src/components/sangetsuki.tsx`。
+
+`public/fonts/` 里的字体（Shippori Mincho B1 ExtraBold、Yuji Boku，均为 OFL 授权）只包含这句话用到的字，
+所以**修改引文后要重新生成子集**，否则新字会回退到系统字体：
+
+```sh
+TEXT="<新的引文和出处>珠瓦山月"
+python3 -m fontTools.subset ShipporiMinchoB1-ExtraBold.ttf --text="$TEXT" --layout-features='*' --flavor=woff2 --output-file=public/fonts/sangetsu-mincho-800.woff2
+python3 -m fontTools.subset YujiBoku-Regular.ttf --text="$TEXT" --layout-features='*' --flavor=woff2 --output-file=public/fonts/sangetsu-brush.woff2
+```
+
+原始字体可从 https://github.com/google/fonts 的 `ofl/shipporiminchob1/` 和 `ofl/yujiboku/` 下载。
 
 ## 博客
 

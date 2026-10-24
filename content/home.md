@@ -6,6 +6,9 @@ line: World models, multimodal intelligence, and embodied AI.
 cvNote: My Chinese CV is no longer updated; please refer to my English CV.
 cvNoteZh: 中文简历已停止更新，请以英文简历为准。
 note: 「己の珠に非ざることを惧れるが故に、敢えて刻苦して磨こうともせず、又、己の珠なるべきを半ば信ずるが故に、碌々として瓦に伍することも出来なかった。」 中島 敦『山月記』
+noteEmphasis: 珠瓦
+noteTranslation: Fearing that I might not be a jewel, I dared not labor to polish myself; yet half-believing that I was one, I could not bring myself to idle among common tiles.
+noteSourceEn: Nakajima Atsushi, Sangetsuki (The Moon over the Mountain)
 
 ## Links
 

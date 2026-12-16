@@ -20,9 +20,9 @@ npm run dev -- --hostname 0.0.0.0
 | --- | --- |
 | `content/home.md` | 简介、联系方式、简历提示（`cvNote` / `cvNoteZh`）、PhD 申请意向和研究兴趣 |
 | `content/news.md` | 新闻，最新消息放最前面 |
-| `content/publications.md` | 论文与在投稿件、作者、状态、配图和链接 |
+| `content/publications.md` | 论文、在投稿件和技术报告的作者、状态、配图和链接 |
 | `content/experience.md` | 研究经历、教育经历和荣誉 |
-| `public/cv/Resume_Yuhang_Chen.pdf` | 当前英文简历（LaTeX 源文件为同目录的 `main.tex`），以后替换同名文件即可 |
+| `public/cv/Resume_Yuhang_Chen.pdf` | 当前英文简历，更新时替换同名文件即可。同目录的 `main.tex` 是旧版简历源文件 |
 | `public/cursors/` | 猫猫指针及悬停在链接上时的表情 |
 | `public/fonts/` | 首页《山月记》引文用的日文字体子集，只包含这句话里的字 |
 
@@ -32,9 +32,9 @@ npm run dev -- --hostname 0.0.0.0
 `public/cv/Resume_Yuhang_Chen.pdf` 的链接是 `/cv/Resume_Yuhang_Chen.pdf`。
 GitHub Pages 区分大小写，文件名要和链接完全一致。
 
-MOSAIC 正在内部审查，不要在仓库或主页中放它的 PDF 或论文链接。
-论文条目如果没有配图，可以用 `imageLabel: XXX` 代替 `image:`，
-封面会显示为艺术字（目前 DIVE 使用这种方式）。
+论文和技术报告的配图放在 `public/publications/`，在条目中填写
+`image: /publications/文件名` 和 `imageFit: contain` 即可显示完整图片。
+没有配图时，可以用 `imageLabel: XXX` 显示文字封面。
 
 ## 首页的《山月记》主题
 

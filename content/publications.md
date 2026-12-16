@@ -25,18 +25,47 @@ image: /publications/judge.png
 imageFit: contain
 links: Website|https://urrealhero.github.io/judgeanythingweb/, arXiv|https://arxiv.org/pdf/2503.17489, Code|https://github.com/URRealHero/JudgeAnything, Data|https://huggingface.co/datasets/pudashi/JudgeAnything, BibTeX|/bib/judge.bib
 
+## World Anything: Reconstruct a 3D World from Any Images or Videos
+
+meta: In submission
+authors: Yuhang Chen*, Qianfan Shen*, Ruoyu Zhang, Yinchen Tian, Zhixuan Liang, Weijian Xie, Jialin Liu, Guofeng Zhang, Haomin Liu
+note: World Anything reconstructs individual objects and their 3D layout from a single image, multiple views, or video. It predicts textured meshes in one pass without input masks or test-time optimization.
+image: /publications/world-anything.webp
+imageFit: contain
+links: PDF|https://drive.google.com/file/d/1d11sgbxerYr7cmOaJUeu3uT14Vnk-RxQ/view?usp=sharing
+
+## WanderBench: Can World Models Explore Dynamic Worlds from Video?
+
+meta: In submission
+authors: Jiheng Li*, Jiale Wang*, Yuhang Chen*†, Zai Wang*, Guangyue Liu
+note: WanderBench uses 745 videos and 24 human-validated metrics to test whether world models preserve motion, identity, and scene details as the camera moves. WanderLand improves five models without additional training.
+image: /publications/wanderbench.webp
+imageFit: contain
+links: arXiv|https://arxiv.org/pdf/2611.12557v1
+
 ## DIVE: Benchmarking Full-Duplex Interaction with Visual Engagement in Continuous Streams
 
 meta: In submission
 authors: Yuhang Chen*, Guangyue Liu*, Shilong Liu†
 note: A benchmark for real-time full-duplex multimodal interaction, with 525 audio-visual samples across six tasks covering proactive intervention, continuous engagement, and interaction coordination.
-imageLabel: DIVE
+image: /publications/dive.jpg
+imageFit: contain
 links: arXiv|https://arxiv.org/abs/2610.28405
 
-## MOSAIC: Multi-Policy Sampling and Collaborative Test-Time Adaptation for Vision-Language-Action Models
+## InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation
 
-meta: In submission
-authors: Yuhang Chen*, Guangyue Liu, Yinchen Tian, Jialin Liu
-note: Collaborative test-time adaptation for VLA policies, improving 103 of 104 cross-policy evaluations across four robotic manipulation benchmarks.
-image: /publications/mosaic.png
+meta: Technical Report
+authors: InSpatio Team (alphabetical order), including Yuhang Chen
+note: InSpatio-R2S2R reconstructs a robot workstation from photos and trains manipulation policies in simulation. A dual-arm robot then performs the task without any real-world demonstrations.
+image: /publications/inspatio-r2s2r.webp
 imageFit: contain
+links: Website|https://r2s2r.inspatio.com/, arXiv|https://arxiv.org/abs/2612.21930, Code|https://github.com/inspatio/InSpatio-R2S2R, Data|https://huggingface.co/datasets/inspatio/R2S2R
+
+## HiFiScenes: High-Fidelity 3D Scenes and Object Assets with Physical Properties
+
+meta: Technical Report
+authors: InSpatio Team and Kosmo Team, including Yuhang Chen
+note: HiFiScenes pairs 3D Gaussian reconstructions of real rooms with individually modeled objects. It also includes editable synthetic scenes with rigid and articulated objects for simulation.
+image: /publications/hifiscenes.webp
+imageFit: contain
+links: Website|https://dataset.inspatio.com/, PDF|https://dataset.inspatio.com/paper.html, Data|https://huggingface.co/datasets/inspatio/HiFiScenes

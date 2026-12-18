@@ -96,27 +96,13 @@ function parseLinks(value = "") {
     .filter((item): item is PublicationLink => Boolean(item.label && item.href));
 }
 
-function parsePublications(markdown: string): Publication[] {
+function parseEntries(markdown: string) {
   return markdown
     .split(/^## /m)
     .slice(1)
     .map((block) => {
       const [title = "", ...body] = block.trim().split("\n");
-      const fields = parseFields(body.join("\n"));
-
-      return {
-        title: title.trim(),
-        meta: fields.meta ?? "",
-        authors: fields.authors ?? "",
-        note: fields.note ?? "",
-        image: fields.image,
-        imageLabel: fields.imageLabel,
-        imageFit: fields.imageFit === "cover" ? "cover" : "contain",
-        links: parseLinks(fields.links),
-        citation: fields.citation && fields.citationUrl
-          ? { label: fields.citation, href: fields.citationUrl }
-          : undefined,
-      };
+      return { title: title.trim(), fields: parseFields(body.join("\n")) };
     });
 }
 
@@ -124,6 +110,7 @@ const profileFields = parseFields(homeMarkdown.split(/^## /m)[0]);
 export const navigation = [
   { label: "About", href: "#about" },
   { label: "News", href: "#news" },
+  { label: "Projects", href: "#projects" },
   { label: "Publications", href: "#publications" },
   { label: "Experience", href: "#experience" },
   { label: "Japan", href: "#japan" },
@@ -187,8 +174,29 @@ export const interests = parseSimpleList(getSection(homeMarkdown, "Research Inte
 
 export const news = parsePipeList(newsMarkdown).map(([date, text]) => ({ date, text }));
 
+export const projects = parseEntries(readContent("projects.md")).map(({ title, fields }) => ({
+  title,
+  description: fields.description,
+  image: fields.image,
+  imageAlt: fields.imageAlt,
+  website: fields.website,
+  github: fields.github,
+}));
+
 export function getPublications(): Publication[] {
-  return parsePublications(readContent("publications.md"));
+  return parseEntries(readContent("publications.md")).map(({ title, fields }) => ({
+    title,
+    meta: fields.meta ?? "",
+    authors: fields.authors ?? "",
+    note: fields.note ?? "",
+    image: fields.image,
+    imageLabel: fields.imageLabel,
+    imageFit: fields.imageFit === "cover" ? "cover" : "contain",
+    links: parseLinks(fields.links),
+    citation: fields.citation && fields.citationUrl
+      ? { label: fields.citation, href: fields.citationUrl }
+      : undefined,
+  }));
 }
 
 export const experience: Experience[] = parsePipeList(experienceMarkdown).map(([date, title, text]) => ({

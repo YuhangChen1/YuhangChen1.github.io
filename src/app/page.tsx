@@ -7,6 +7,7 @@ import {
   CodeXml,
   FileText,
   Fingerprint,
+  Globe,
   GraduationCap,
   Mail,
   NotebookPen,
@@ -26,6 +27,7 @@ import {
   phdOpportunities,
   profile,
   profileLinks,
+  projects,
 } from "@/data/site";
 
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
@@ -188,6 +190,33 @@ export default function Home() {
                   </article>
                 ))}
               </div>
+            </section>
+
+            <section id="projects" className="content-section">
+              <SectionHeading kicker="Open Source" title="Projects" />
+              {projects.map((project) => (
+                <article key={project.title} className="project">
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width={1200}
+                    height={630}
+                    className="project-image"
+                  />
+                  <div className="project-body">
+                    <h3 className="project-title">{project.title}</h3>
+                    <p className="list-text">{project.description}</p>
+                    <div className="project-links">
+                      <a href={project.website} className="project-link project-link--primary" target="_blank" rel="noreferrer">
+                        <Globe size={15} aria-hidden="true" /> Project Website <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                      <a href={project.github} className="project-link" target="_blank" rel="noreferrer">
+                        <CodeXml size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </section>
 
             <section id="publications" className="content-section">

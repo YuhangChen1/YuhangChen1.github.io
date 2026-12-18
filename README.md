@@ -20,6 +20,7 @@ npm run dev -- --hostname 0.0.0.0
 | --- | --- |
 | `content/home.md` | 简介、联系方式、简历提示（`cvNote` / `cvNoteZh`）、PhD 申请意向和研究兴趣 |
 | `content/news.md` | 新闻，最新消息放最前面 |
+| `content/projects.md` | 开源项目。每个项目用 `## 项目名` 开头，依次填写简介、配图、图片说明、项目主页和 GitHub 地址。配图放在 `public/projects/` |
 | `content/publications.md` | 论文、在投稿件和技术报告的作者、状态、配图和链接 |
 | `content/experience.md` | 研究经历、教育经历和荣誉 |
 | `public/cv/Resume_Yuhang_Chen.pdf` | 当前英文简历，更新时替换同名文件即可。同目录的 `main.tex` 是旧版简历源文件 |

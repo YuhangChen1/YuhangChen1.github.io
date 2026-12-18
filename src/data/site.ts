@@ -22,6 +22,7 @@ type Publication = {
   imageLabel?: string;
   imageFit?: "cover" | "contain";
   links: PublicationLink[];
+  citation?: PublicationLink;
 };
 
 type Experience = {
@@ -112,6 +113,9 @@ function parsePublications(markdown: string): Publication[] {
         imageLabel: fields.imageLabel,
         imageFit: fields.imageFit === "cover" ? "cover" : "contain",
         links: parseLinks(fields.links),
+        citation: fields.citation && fields.citationUrl
+          ? { label: fields.citation, href: fields.citationUrl }
+          : undefined,
       };
     });
 }

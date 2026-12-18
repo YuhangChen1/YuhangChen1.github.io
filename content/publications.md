@@ -51,6 +51,8 @@ note: A benchmark for real-time full-duplex multimodal interaction, with 525 aud
 image: /publications/dive.jpg
 imageFit: contain
 links: arXiv|https://arxiv.org/abs/2610.28405
+citation: Google DeepMind cited DIVE and used a similar task design in LiveAV-Bench.
+citationUrl: https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf#page=12
 
 ## InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation
 

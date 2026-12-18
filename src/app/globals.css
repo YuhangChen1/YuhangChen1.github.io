@@ -358,6 +358,22 @@ svg { flex-shrink: 0; }
   :root[data-theme="dark"] .publication-venue--icml { background: #264136; color: #b2e0c9; }
   .publication-link { display: inline-flex; align-items: center; gap: 0.2rem; min-height: 1.5rem; color: var(--accent); font-size: 0.75rem; font-weight: 600; text-decoration: none; }
   .publication-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .publication-citation {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: #e5efff;
+    color: #1752a4;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    text-wrap: pretty;
+  }
+  .publication-citation:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  :root[data-theme="dark"] .publication-citation { background: #192f50; color: #a8cdff; }
   .experience-row { grid-template-columns: 130px minmax(0, 1fr); padding-block: 1rem; }
   .experience-title { margin-bottom: 0.25rem; color: var(--ink-strong); font-size: 0.95rem; font-weight: 650; line-height: 1.5; }
   .japan-copy { font-size: 0.9rem; line-height: 1.75; }

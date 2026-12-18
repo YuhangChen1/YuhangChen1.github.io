@@ -10,6 +10,7 @@ import {
   GraduationCap,
   Mail,
   NotebookPen,
+  Quote,
 } from "lucide-react";
 
 import { JapanGallery } from "@/components/japan-gallery";
@@ -220,6 +221,13 @@ export default function Home() {
                               {link.label}<ArrowUpRight size={12} aria-hidden="true" />
                             </a>
                           ))}
+                          {item.citation && (
+                            <a className="publication-citation" href={item.citation.href} target="_blank" rel="noreferrer">
+                              <Quote size={13} fill="currentColor" aria-hidden="true" />
+                              <span>{item.citation.label}</span>
+                              <ArrowUpRight size={13} aria-hidden="true" />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </article>
